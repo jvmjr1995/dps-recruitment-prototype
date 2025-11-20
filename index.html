@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgia State Patrol - Modern Redesign Concept</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        /* DPS Authentic Color Scheme */
+
+        :root {
+            --dps-royal-blue: #003087;
+            --dps-black: #000000;
+            --dps-gold: #FFA500;
+            --dps-red: #DC143C;
+            --dps-gray: #6c757d;
+            --dps-light-gray: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar Styling */
+
+        .navbar-dps {
+            background: linear-gradient(135deg, var(--dps-royal-blue) 0%, #001a4d 100%);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .header-logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .header-text-block {
+            line-height: 1; 
+            margin-top: 2px;              
+        }
+
+        .header-title {
+            font-size: 1.35rem;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .header-subtitle {
+            font-size: 0.85rem;
+            color: #FFA500;
+            margin-top: 2px;
+            line-height: 1;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero Section with Video Background Simulation */
+
+        .hero-section {
+            min-height: 600px;
+            background: linear-gradient(rgba(0, 48, 135, 0.85), rgba(0, 26, 77, 0.85)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23334155" width="1200" height="600"/><text x="50%" y="50%" font-size="48" fill="%23cbd5e1" text-anchor="middle" dominant-baseline="middle" font-family="Arial">▶ Video: Day in the Life of a GSP Trooper</text></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-section p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* CTA Button */
+
+        .btn-cta {
+            background-color: var(--dps-red);
+            border-color: var(--dps-red);
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            background-color: #b01030;
+            border-color: #b01030;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+        }
+
+        /* Stats Section */
+
+        .stats-section {
+            background-color: var(--dps-royal-blue);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dps-gold);
+        }
+
+        /* Section Titles */
+
+        .section-title {
+            color:var(--dps-royal-blue);
+            font-weight: 700;
+        }
+
+        /* Career Cards */
+        
+        .career-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+        }
+
+        .career-icon {
+            font-size: 4rem;
+        }
+
+        .career-icon-badge {
+            width: 64px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .career-card h5 {
+            color: var(--dps-royal-blue);
+            font-weight: 600;
+        }
+
+        .learn-more-link {
+            color: var(--dps-red);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .learn-more-link:hover {
+            color: #b01030;
+        }
+
+        /* Career Detail Modals */
+
+        .career-modal {
+            border-radius: 1rem;
+            border: none;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.35);
+        }
+
+        .career-modal-badge {
+            width: 40px;
+            height: auto;
+            display: block;
+        }
+
+        .career-modal-icon {
+            font-size: 2rem;
+        }
+
+        .career-info-section + .career-info-section {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1.5rem;
+        }
+
+        .career-modal .modal-header {
+            position: relative;
+            padding-right: 3.5rem;  /* make room for the X in the corner */
+            align-items: flex-start; /* title + icon align to top, not middle of X */
+        }
+
+        .career-modal .modal-header .btn-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 10;
+        }
+
+        .info-pill {
+            background: #f1f5f9;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .info-pill strong {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+        }
+
+        .info-pill span {
+            font-size: 0.85rem;
+        }
+
+        .timeline {
+            border-left: 3px solid var(--dps-royal-blue);
+            padding-left: 1rem;
+        }
+
+        .timeline-item {
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-year {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--dps-royal-blue);
+        }
+
+
+        /* Calculator Section */
+        .calculator-container {
+            background: linear-gradient(135deg, var(--dps-royal-blue) 0%, #001a4d 100%);
+            border-radius: 12px;
+        }
+
+        .btn-calculate {
+            background-color: var(--dps-gold);
+            border-color: var(--dps-gold);
+            color: var(--dps-black);
+            padding: 1rem 2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-calculate:hover {
+            background-color: #e69500;
+            border-color: #e69500;
+            color: var(--dps-black);
+            transform: scale(1.05);
+        }
+
+        .result-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+
+        .result-amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dps-gold);
+        }
+
+        /* Instagram Section */
+        .instagram-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--dps-royal-blue) 0%, #001a4d 100%);
+        }
+
+        .instagram-card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Footer accent */
+        .footer {
+            background: #1e293b;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #ef4444;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: #334155;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: #ef4444;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            text-align: center;
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* Apply Now Button with Shine Effect */
+        .btn-apply-nav {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .btn-apply-nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn-apply-nav:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 165, 0, 0.5);
+            background: var(--dps-gold);
+            border-color: var(--dps-gold);
+            color: var(--dps-black);
+        }
+
+        .btn-apply-nav:hover::before {
+            left: 100%;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .hero-section p {
+                font-size: 1.2rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+            .career-modal .modal-title {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-dps py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="images/gadps_seal.png" alt="Georgia Department of Public Safety Seal" class="header-logo">
+                <div class="ms-3 d-flex flex-column justify-content-center header-text-block">
+                    <span class="fw-bold header-title">Georgia Department of Public Safety</span>
+                    <span class="header-subtitle">Recruitment & Careers</span>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Careers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-apply-nav ms-lg-3 px-4" href="#">Apply Now</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center text-white text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="mb-3">Earn the Big Hat</h1>
+                    <p class="mb-4">Join Georgia's finest in protecting and serving our communities</p>
+                    <a href="#" class="btn btn-cta text-white">Explore Careers</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section py-5 text-white">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3">
+                    <div class="stat-number">$48K+</div>
+                    <p class="mb-0 opacity-75">Starting Salary</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-number">52</div>
+                    <p class="mb-0 opacity-75">Posts Statewide</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-number">32 Weeks</div>
+                    <p class="mb-0 opacity-75">Paid Training</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-number">100%</div>
+                    <p class="mb-0 opacity-75">Benefits Covered</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Paths Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-2">Choose Your Path</h2>
+            <p class="text-center text-muted mb-5">
+                Explore two academies: Georgia State Trooper and Commercial Vehicle Enforcement Officer
+            </p>
+
+            <div class="row g-4 justify-content-center">
+                <!-- State Trooper -->
+                <div class="col-md-6 col-lg-5">
+                    <div class="card career-card h-100 shadow-sm text-center p-4">
+                        <div class="career-icon mb-3">
+                            <img src="images/gsplogo.png" alt="Georgia State Patrol badge" class="career-icon-badge">
+                        </div>
+                        <h5>Georgia State Trooper</h5>
+                        <p class="text-muted small">
+                            Highway and interstate enforcement, crash response, and statewide support for local agencies.
+                        </p>
+                        <button
+                            type="button"
+                            class="btn btn-link learn-more-link p-0"
+                            data-bs-toggle="modal"
+                            data-bs-target="#trooperModal"
+                        >
+                            Learn More →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CVE Officer -->
+                <div class="col-md-6 col-lg-5">
+                    <div class="card career-card h-100 shadow-sm text-center p-4">
+                        <div class="career-icon mb-3">
+                            <div class="career-icon mb-3">
+                            <img src="images/cvelogo.png" alt="Georgia State Patrol badge" class="career-icon-badge">
+                        </div>
+                        </div>
+                        <h5>Commercial Vehicle Enforcement Officer (CVE)</h5>
+                        <p class="text-muted small">
+                            Commercial truck inspections, size &amp; weight enforcement, and freight safety across Georgia.
+                        </p>
+                        <button
+                            type="button"
+                            class="btn btn-link learn-more-link p-0"
+                            data-bs-toggle="modal"
+                            data-bs-target="#cveModal"
+                        >
+                            Learn More →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Benefits Calculator -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-2">Calculate Your Total Compensation</h2>
+            <p class="text-center text-muted mb-5">See what you could earn in your career path of choosing!</p>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="calculator-container p-4 p-md-5 text-white">
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Career Path</label>
+                                <select class="form-select">
+                                    <option>State Trooper</option>
+                                    <option>CVE Officer</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Years of Service</label>
+                                <select class="form-select">
+                                    <option>Starting</option>
+                                    <option>5 Years</option>
+                                    <option>10 Years</option>
+                                    <option>15+ Years</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Family Status</label>
+                                <select class="form-select">
+                                    <option>Single</option>
+                                    <option>Married</option>
+                                    <option>Family</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Location</label>
+                                <select class="form-select">
+                                    <option>Metro Atlanta</option>
+                                    <option>North Georgia</option>
+                                    <option>South Georgia</option>
+                                    <option>Coastal</option>
+                                </select>
+                            </div>
+
+                            <button class="btn btn-calculate w-100 mb-4">Calculate My Package →</button>
+
+                            <div class="result-box p-4 text-center">
+                                <h5 class="mb-3">Your Estimated Package:</h5>
+                                <div class="result-amount mb-2">$68,500/year</div>
+                                <p class="small opacity-75 mb-0">Includes base salary, benefits, retirement, and education assistance</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-2">Life as a Trooper</h2>
+            <p class="text-center text-muted mb-5">Follow @gastatepatrolrecruiting & gamccdrecruiting for daily updates</p>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card instagram-card shadow-sm h-100">
+                        <div class="instagram-image d-flex align-items-center justify-content-center text-white">
+                            <i class="bi bi-camera-fill" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-0">
+                                <strong>Trooper Davis</strong> - Morning patrol on I-85. Keeping Georgia safe! #GSP #PublicSafety
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card instagram-card shadow-sm h-100">
+                        <div class="instagram-image d-flex align-items-center justify-content-center text-white">
+                            <i class="bi bi-camera-fill" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-0">
+                                <strong>K-9 Training</strong> - Meet Zeus, our newest K-9 graduate! 🐕 #K9Unit #GSP
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card instagram-card shadow-sm h-100">
+                        <div class="instagram-image d-flex align-items-center justify-content-center text-white">
+                            <i class="bi bi-camera-fill" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-0">
+                                <strong>Trooper School</strong> - Class 122 in action! 32 weeks of excellence. #TrooperSchool
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="card instagram-card shadow-sm h-100">
+                        <div class="instagram-image d-flex align-items-center justify-content-center text-white">
+                            <i class="bi bi-camera-fill" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-0">
+                                <strong>Community Day</strong> - Building trust through community engagement. #GSPCares
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Georgia Department of Public Safety<br>
+                P.O. Box 1456<br>
+                Atlanta, GA 30371<br>
+                Main: (404) 624-7700</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p>
+                    <a href="#">Trooper Careers</a><br>
+                    <a href="#">CVE Officer Careers</a><br>
+                    <a href="#">Application Process</a><br>
+                    <a href="#">Benefits</a><br>
+                    <a href="#">FAQs</a>
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow GA State Trooper Recruiting</h3>
+                <p>Stay connected for updates, events, and behind-the-scenes content</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="social-icon" title="YouTube"><i class="bi bi-youtube"></i></a>
+                </div><br>
+                <h3>Follow CVE Recruiting</h3>
+                <p>Stay connected for updates, events, and behind-the-scenes content</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="social-icon" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="social-icon" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#" class="social-icon" title="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <p>
+                    <a href="#">PT Test Dates</a><br>
+                    <a href="#">Find a Recruiter</a><br>
+                    <a href="#">Employment Disqualifiers</a><br>
+                    <a href="#">Ride Along Request</a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Georgia Department of Public Safety. All Rights Reserved. | <a href="#" style="color: #94a3b8;">Privacy Policy</a> | <a href="#" style="color: #94a3b8;">Accessibility</a></p>
+        </div>
+    </footer>
+
+    <!-- Career Detail Modals -->
+    <!-- Georgia State Trooper Modal -->
+    <div
+        class="modal fade"
+        id="trooperModal"
+        tabindex="-1"
+        aria-labelledby="trooperModalLabel"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content career-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header border-0">
+                    <div class="d-flex align-items-center">
+                        <div class="career-modal-icon me-2">
+                            <img src="images/gsplogo.png" alt="Georgia State Patrol badge" class="career-modal-badge">
+                        </div>
+                        <div>
+                            <h2 class="modal-title h4 mb-1" id="trooperModalLabel">
+                                Georgia State Trooper
+                            </h2>
+                            <p class="mb-0 text-muted small">
+                                The core sworn law enforcement role within the Georgia State Patrol.
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body">
+
+                    <!-- Quick Facts -->
+                    <div class="career-info-section mb-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">Quick Facts</h3>
+                        <div class="row g-3">
+                            <div class="col-6 col-md-3">
+                                <div class="info-pill">
+                                    <strong>Starting Salary</strong>
+                                    <span>$61,504 - Trooper Cadet*</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="info-pill">
+                                    <strong>Assignment</strong>
+                                    <span>Highways &amp; Interstates</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="info-pill">
+                                    <strong>Schedule</strong>
+                                    <span>Shift-based</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="info-pill">
+                                    <strong>Benefits</strong>
+                                    <span>State retirement &amp; leave</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="career-info-section mb-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">Minimum Requirements</h3>
+                        <ul class="list-unstyled small mb-0">
+                            <li>• U.S. Citizen</li>
+                            <li>• High school diploma or GED (college preferred)</li>
+                            <li>• At least 21 years old upon graduation from Trooper School</li>
+                            <li>• Valid driver’s license</li>
+                            <li>• Ability to pass background, polygraph, medical, and psychological evaluations</li>
+                            <li>• Meet Georgia State Patrol physical fitness standards</li>
+                        </ul>
+                    </div>
+
+                    <!-- Career Progression -->
+                    <div class="career-info-section mb-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">Salary & Career Progression (Example)</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-year">Trooper Cadet</div>
+                                <p class="small mb-0">
+                                    $61,504 – In Trooper School (paid academy training).
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">Trooper</div>
+                                <p class="small mb-0">
+                                    $63,684 – Upon graduation from Trooper School.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">TFC 1</div>
+                                <p class="small mb-0">
+                                    $69,126 – After approximately 18 months of service.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">TFC 2</div>
+                                <p class="small mb-0">
+                                    $74,594 – After approximately 4.5 years of service.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">TFC 3</div>
+                                <p class="small mb-0">
+                                    $80,024 – After approximately 7.5 years of service.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">+ Incentives</div>
+                                <p class="small mb-0">
+                                    Troop C incentive pay adds an additional 10% on top of the listed amounts.*
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What You'll Do -->
+                    <div class="career-info-section mb-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">What You'll Do</h3>
+                        <p class="small mb-0">
+                            Troopers enforce Georgia traffic laws, investigate crashes, assist motorists,
+                            and provide critical support during major incidents, disasters, and planned events.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer border-0 d-flex justify-content-between flex-wrap">
+                    <p class="mb-0 small text-muted">
+                        *Numbers here are for illustration in this concept mockup. Actual pay is based on official DPS data.
+                    </p>
+                    <button type="button" class="btn btn-primary">
+                        View Trooper Hiring Steps
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- CVE Officer Modal -->
+    <div
+        class="modal fade"
+        id="cveModal"
+        tabindex="-1"
+        aria-labelledby="cveModalLabel"
+        aria-hidden="true"
+    >
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content career-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header border-0">
+                    <div class="d-flex align-items-center">
+                        <div class="career-modal-icon me-2">
+                            <img src="images/cvelogo.png" alt="Georgia State Patrol badge" class="career-modal-badge">
+                        </div>
+                        <div>
+                            <h2 class="modal-title h4 mb-1" id="cveModalLabel">
+                                Commercial Vehicle Enforcement Officer (CVE)
+                            </h2>
+                            <p class="mb-0 text-muted small">
+                                Focused on commercial vehicle safety and freight enforcement statewide.
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close"
+                    ></button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body">
+
+                    <!-- Quick Facts -->
+                    <div class="career-info-section mb-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">Quick Facts</h3>
+                        <div class="row g-3">
+                            <div class="col-6 col-md-3">
+                                <div class="info-pill">
+                                    <strong>Starting Salary</strong>
+                                    <span>$48,843 - CVO Cadet*</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="info-pill">
+                                    <strong>Assignment</strong>
+                                    <span>Weigh stations &amp; mobile patrol</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="info-pill">
+                                    <strong>Focus</strong>
+                                    <span>Size/weight, safety, hazmat</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="info-pill">
+                                    <strong>Benefits</strong>
+                                    <span>State retirement &amp; leave</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Requirements -->
+                    <div class="career-info-section mb-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">Minimum Requirements</h3>
+                        <ul class="list-unstyled small mb-0">
+                            <li>• U.S. Citizen</li>
+                            <li>• High school diploma or GED</li>
+                            <li>• Valid driver's license</li>
+                            <li>• Ability to pass background, medical, and psychological evaluations</li>
+                            <li>• Meet physical standards for CVE Officer duties</li>
+                        </ul>
+                    </div>
+
+                    <!-- Career Progression -->
+                    <div class="career-info-section mb-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">Career Progression (Example)</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-year">CVO Cadet</div>
+                                <p class="small mb-0">
+                                    $48,843 – Entry-level Commercial Vehicle Officer in training.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">CVO 1</div>
+                                <p class="small mb-0">
+                                    $62,176 – Upon completion of POST certification.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">CVO 2</div>
+                                <p class="small mb-0">
+                                    $65,758 – With NAS I A &amp; B training and 18 months of service as a Compliance Officer I.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">CVO 3</div>
+                                <p class="small mb-0">
+                                    $72,509 – Basic HAZMAT, Cargo Tank and Bulk Packaging training and 4 years of total sworn service.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">Senior CVO</div>
+                                <p class="small mb-0">
+                                    $75,412 – Senior-level Commercial Vehicle Officer responsibilities.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-year">Master CVO</div>
+                                <p class="small mb-0">
+                                    $78,461 – Master-level Commercial Vehicle Officer and leadership opportunities.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- What You'll Do -->
+                    <div class="career-info-section mb-4">
+                        <h3 class="h6 text-uppercase text-muted mb-3">What You'll Do</h3>
+                        <p class="small mb-0">
+                            CVE Officers conduct roadside inspections, enforce size and weight laws,
+                            check logbooks and equipment, and play a key role in keeping Georgia’s freight
+                            corridors safe and compliant.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer border-0 d-flex justify-content-between flex-wrap">
+                    <p class="mb-0 small text-muted">
+                        *Numbers here are for illustration in this concept mockup. Actual pay is based on official DPS data.
+                    </p>
+                    <button type="button" class="btn btn-primary">
+                        View CVE Hiring Steps
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
